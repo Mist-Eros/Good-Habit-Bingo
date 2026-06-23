@@ -1,0 +1,92 @@
+@page "/stats"
+@rendermode InteractiveServer
+@using GoodHabitBingo.Services
+@using GoodHabitBingo.Models
+@inject DataService DataService
+
+<PageTitle>Stats</PageTitle>
+
+<h1>Stats</h1>
+
+@if (DataService.CurrentUser == null)
+{
+    <p>Please <a href="/login">log in</a> first.</p>
+}
+else
+{
+    <p>Showing last 7 days for <strong>@DataService.CurrentUser</strong></p>
+
+    <svg width="500" height="300" style="border: 1px solid #ccc; background: #fafafa;">
+        <line x1="40" y1="260" x2="480" y2="260" stroke="black" stroke-width="1" />
+        <line x1="40" y1="20" x2="40" y2="260" stroke="black" stroke-width="1" />
+
+        @for (int i = 0; i < 7; i++)
+        {
+            var x = 50 + i * 65;
+            <foreignObject x="@(x - 20)" y="270" width="40" height="20">
+                <div style="font-size:10px; text-align:center;">@labels[i]</div>
+            </foreignObject>
+        }
+
+        <polyline points="@tasksPoints" stroke="blue" stroke-width="2" fill="none" />
+        <polyline points="@bingosPoints" stroke="red" stroke-width="2" fill="none" />
+
+        @foreach (var (x, y) in tasksDots)
+        {
+            <circle cx="@x" cy="@y" r="4" fill="blue" />
+        }
+
+        @foreach (var (x, y) in bingosDots)
+        {
+            <circle cx="@x" cy="@y" r="4" fill="red" />
+        }
+    </svg>
+
+    <div style="margin-top: 10px;">
+        <span style="color: blue;">&#8212; Tasks</span>
+        <span style="color: red; margin-left: 20px;">&#8212; Bingos</span>
+    </div>
+}
+
+@code {
+    private List<string> labels = new();
+    private string tasksPoints = "";
+    private string bingosPoints = "";
+    private List<(int x, int y)> tasksDots = new();
+    private List<(int x, int y)> bingosDots = new();
+
+    protected override void OnInitialized()
+    {
+        if (DataService.CurrentUser == null) return;
+
+        labels = DataService.GetLast7DayLabels();
+        var stats = DataService.GetLast7Days();
+
+        var maxTasks = stats.Max(s => s.TasksDone);
+        var maxBingos = stats.Max(s => s.Bingos);
+        var maxVal = Math.Max(maxTasks, maxBingos);
+        if (maxVal == 0) maxVal = 10;
+
+        var graphHeight = 240;
+        var graphTop = 20;
+
+        var taskPointList = new List<string>();
+        var bingoPointList = new List<string>();
+
+        for (int i = 0; i < 7; i++)
+        {
+            var x = 50 + i * 65;
+            var taskY = graphTop + graphHeight - (stats[i].TasksDone / (double)maxVal * graphHeight);
+            var bingoY = graphTop + graphHeight - (stats[i].Bingos / (double)maxVal * graphHeight);
+
+            taskPointList.Add($"{x},{taskY}");
+            bingoPointList.Add($"{x},{bingoY}");
+
+            tasksDots.Add(((int)x, (int)taskY));
+            bingosDots.Add(((int)x, (int)bingoY));
+        }
+
+        tasksPoints = string.Join(" ", taskPointList);
+        bingosPoints = string.Join(" ", bingoPointList);
+    }
+}

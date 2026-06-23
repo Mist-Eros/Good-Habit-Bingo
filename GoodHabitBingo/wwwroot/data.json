@@ -1,0 +1,20 @@
+{
+  "Users": {
+    "Raine": {
+      "DailyStats": {
+        "2026-06-21": {
+          "TasksDone": 80,
+          "Bingos": 9
+        },
+        "2026-06-22": {
+          "TasksDone": 14,
+          "Bingos": 2
+        },
+        "2026-06-23": {
+          "TasksDone": 13,
+          "Bingos": 1
+        }
+      }
+    }
+  }
+}

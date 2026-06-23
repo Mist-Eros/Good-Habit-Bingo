@@ -1,0 +1,33 @@
+@page "/login"
+@rendermode InteractiveServer
+@using GoodHabitBingo.Services
+@inject DataService DataService
+@inject NavigationManager Navigation
+
+<PageTitle>Login</PageTitle>
+
+<h1>Login</h1>
+
+<p>Enter your name to start or continue:</p>
+
+<input @bind="userName" placeholder="Your name" class="form-control mb-2" style="width: 200px;" />
+<button class="btn btn-primary" @onclick="commitLogin" disabled="@(string.IsNullOrWhiteSpace(userName))">Log in</button>
+
+@if (!string.IsNullOrEmpty(error))
+{
+    <p style="color: red;">@error</p>
+}
+
+@code {
+    private string userName = "";
+    private string error = "";
+
+    private void commitLogin()
+    {
+        if (string.IsNullOrWhiteSpace(userName)) return;
+
+        DataService.CurrentUser = userName.Trim();
+        DataService.GetOrCreateUser(DataService.CurrentUser);
+        Navigation.NavigateTo("/bingo");
+    }
+}

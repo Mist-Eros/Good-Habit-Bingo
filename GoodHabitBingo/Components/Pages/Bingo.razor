@@ -1,0 +1,205 @@
+@page "/bingo"
+@rendermode InteractiveServer
+@using GoodHabitBingo.Models
+@inject GoodHabitBingo.Services.DataService DataService
+
+<PageTitle>Bingo</PageTitle>
+
+<h1>Bingo</h1>
+
+<p role="status">Current tasks done: @tasksDone</p>
+
+<button class="btn btn-primary" @onclick="GenerateGrid">Reset</button>
+
+<div class="bingo-grid @(foundBingo ? "bingo-win" : "")">
+    @for (int row = 0; row < 7; row++)
+    {
+        <div class="bingo-row">
+            @for (int col = 0; col < 7; col++)
+            {
+                int r = row, c = col;
+                var cell = grid[r, c];
+                <div class="bingo-cell" style="background-color:@cell.Task.Color" @onclick="() => ShowDetail(r, c)">
+                    @(cell.IsCompleted ? "X" : "")
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@if (selectedCell is not null)
+{
+    <div class="modal-overlay" @onclick="CloseDetail">
+        <div class="modal-content" @onclick:stopPropagation="true">
+            <h3>@selectedCell.Task.Text</h3>
+            <p>@selectedCell.Task.Difficulty</p>
+            @if (!selectedCell.IsCompleted)
+            {
+                <button class="btn btn-success" @onclick="CompleteTask">Mark as Done</button>
+            }
+            else
+            {
+                <p>Already completed!</p>
+            }
+            <button class="btn btn-secondary" @onclick="CloseDetail">Close</button>
+        </div>
+    </div>
+}
+
+@code {
+    private BingoCell[,] grid = new BingoCell[7, 7];
+    private BingoCell? selectedCell = null;
+    private int selectedRow, selectedCol;
+    private int tasksDone = 0;
+    private bool foundBingo = false;
+    private List<BingoTask> allTasks = new();
+
+    protected override void OnInitialized()
+    {
+        for (int row = 0; row < 7; row++)
+        {
+            for (int col = 0; col < 7; col++)
+            {
+                grid[row, col] = new BingoCell
+                {
+                    Task = new BingoTask { Text = "Loading...", Difficulty = "Easy" },
+                    IsCompleted = false
+                };
+            }
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadTasksFromFile();
+        GenerateGrid();
+    }
+
+    private async Task LoadTasksFromFile()
+    {
+        var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "tasks.txt");
+        var lines = await File.ReadAllLinesAsync(path);
+        allTasks.Clear();
+        foreach (var line in lines)
+        {
+            var trimmed = line.Trim();
+            if (trimmed.Length < 3) continue;
+
+            var difficulty = trimmed[0] switch
+            {
+                'E' => "Easy",
+                'M' => "Medium",
+                'H' => "Hard",
+                'C' => "Challenging",
+                _ => "Unknown"
+            };
+            var text = trimmed[2..];
+            allTasks.Add(new BingoTask { Text = text, Difficulty = difficulty });
+        }
+    }
+
+    private void GenerateGrid()
+    {
+        if (allTasks.Count < 49)
+        {
+            return;
+        }
+
+        var random = new Random();
+        var shuffledTasks = allTasks.OrderBy(_ => random.Next()).ToList();
+        int index = 0;
+
+        for (int row = 0; row < 7; row++)
+        {
+            for (int col = 0; col < 7; col++)
+            {
+                grid[row, col] = new BingoCell { Task = shuffledTasks[index], IsCompleted = false };
+                index++;
+            }
+        }
+
+        tasksDone = 0;
+        foundBingo = false;
+        selectedCell = null;
+    }
+
+    private void ShowDetail(int row, int col)
+    {
+        selectedRow = row;
+        selectedCol = col;
+        selectedCell = grid[row, col];
+    }
+
+    private void CloseDetail() => selectedCell = null;
+
+    private void CompleteTask()
+    {
+        if (selectedCell != null && !selectedCell.IsCompleted)
+        {
+            grid[selectedRow, selectedCol].IsCompleted = true;
+            tasksDone++;
+            DataService.AddTaskDone();
+            
+            if (tasksDone >= 7)
+            {
+                foundBingo = CheckBingo();
+                if (foundBingo)
+                {
+                    DataService.AddBingo();
+                }
+            }
+            selectedCell.IsCompleted = true;
+        }
+    }
+
+    private bool CheckBingo()
+    {
+        for (int row = 0; row < 7; row++)
+        {
+            bool flag = true;
+            for (int col = 0; col < 7; col++)
+            {
+                if (!grid[row, col].IsCompleted)
+                {
+                    flag = false;
+                    break;
+                }
+            }
+            if (flag) return true;
+        }
+        for (int col = 0; col < 7; col++)
+        {
+            bool flag = true;
+            for (int row = 0; row < 7; row++)
+            {
+                if (!grid[row, col].IsCompleted)
+                {
+                    flag = false;
+                    break;
+                }
+            }
+            if (flag) return true;
+        }
+        bool diag1 = true;
+        for (int i = 0; i < 7; i++)
+        {
+            if (!grid[i, i].IsCompleted)
+            {
+                diag1 = false;
+                break;
+            }
+        }
+        if (diag1) return true;
+        bool diag2 = true;
+        for (int i = 0; i < 7; i++)
+        {
+            if (!grid[i, 6 - i].IsCompleted)
+            {
+                diag2 = false;
+                break;
+            }
+        }
+        if (diag2) return true;
+        return false;
+    }
+}

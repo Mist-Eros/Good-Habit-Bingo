@@ -1,0 +1,114 @@
+.bingo-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.bingo-row {
+    display: flex;
+    gap: 6px;
+}
+.bingo-cell {
+    width: 70px;
+    height: 70px;
+    border: 2px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 28px;
+    color: white;
+    border-radius: 6px;
+    transition: transform 0.1s;
+}
+.bingo-cell:hover {
+    transform: scale(1.05);
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    min-width: 300px;
+    text-align: center;
+}
+
+.bingo-grid.bingo-win .bingo-cell {
+    animation: rainbowSweep 1.4s linear infinite;
+}
+
+@keyframes rainbowSweep {
+    0%   { background-color: #ff0000; }
+    14%  { background-color: #ff8800; }
+    28%  { background-color: #ffff00; }
+    42%  { background-color: #00ff00; }
+    57%  { background-color: #0088ff; }
+    71%  { background-color: #4400ff; }
+    85%  { background-color: #8800ff; }
+    100% { background-color: #ff0000; }
+}
+
+.bingo-grid.bingo-win .bingo-row:nth-child(1) .bingo-cell:nth-child(1) { animation-delay: 0s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(1) .bingo-cell:nth-child(2) { animation-delay: 0.04s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(1) .bingo-cell:nth-child(3) { animation-delay: 0.08s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(1) .bingo-cell:nth-child(4) { animation-delay: 0.12s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(1) .bingo-cell:nth-child(5) { animation-delay: 0.16s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(1) .bingo-cell:nth-child(6) { animation-delay: 0.20s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(1) .bingo-cell:nth-child(7) { animation-delay: 0.24s; }
+
+.bingo-grid.bingo-win .bingo-row:nth-child(2) .bingo-cell:nth-child(1) { animation-delay: 0.04s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(2) .bingo-cell:nth-child(2) { animation-delay: 0.08s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(2) .bingo-cell:nth-child(3) { animation-delay: 0.12s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(2) .bingo-cell:nth-child(4) { animation-delay: 0.16s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(2) .bingo-cell:nth-child(5) { animation-delay: 0.20s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(2) .bingo-cell:nth-child(6) { animation-delay: 0.24s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(2) .bingo-cell:nth-child(7) { animation-delay: 0.28s; }
+
+.bingo-grid.bingo-win .bingo-row:nth-child(3) .bingo-cell:nth-child(1) { animation-delay: 0.08s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(3) .bingo-cell:nth-child(2) { animation-delay: 0.12s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(3) .bingo-cell:nth-child(3) { animation-delay: 0.16s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(3) .bingo-cell:nth-child(4) { animation-delay: 0.20s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(3) .bingo-cell:nth-child(5) { animation-delay: 0.24s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(3) .bingo-cell:nth-child(6) { animation-delay: 0.28s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(3) .bingo-cell:nth-child(7) { animation-delay: 0.32s; }
+
+.bingo-grid.bingo-win .bingo-row:nth-child(4) .bingo-cell:nth-child(1) { animation-delay: 0.12s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(4) .bingo-cell:nth-child(2) { animation-delay: 0.16s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(4) .bingo-cell:nth-child(3) { animation-delay: 0.20s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(4) .bingo-cell:nth-child(4) { animation-delay: 0.24s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(4) .bingo-cell:nth-child(5) { animation-delay: 0.28s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(4) .bingo-cell:nth-child(6) { animation-delay: 0.32s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(4) .bingo-cell:nth-child(7) { animation-delay: 0.36s; }
+
+.bingo-grid.bingo-win .bingo-row:nth-child(5) .bingo-cell:nth-child(1) { animation-delay: 0.16s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(5) .bingo-cell:nth-child(2) { animation-delay: 0.20s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(5) .bingo-cell:nth-child(3) { animation-delay: 0.24s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(5) .bingo-cell:nth-child(4) { animation-delay: 0.28s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(5) .bingo-cell:nth-child(5) { animation-delay: 0.32s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(5) .bingo-cell:nth-child(6) { animation-delay: 0.36s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(5) .bingo-cell:nth-child(7) { animation-delay: 0.40s; }
+
+.bingo-grid.bingo-win .bingo-row:nth-child(6) .bingo-cell:nth-child(1) { animation-delay: 0.20s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(6) .bingo-cell:nth-child(2) { animation-delay: 0.24s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(6) .bingo-cell:nth-child(3) { animation-delay: 0.28s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(6) .bingo-cell:nth-child(4) { animation-delay: 0.32s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(6) .bingo-cell:nth-child(5) { animation-delay: 0.36s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(6) .bingo-cell:nth-child(6) { animation-delay: 0.40s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(6) .bingo-cell:nth-child(7) { animation-delay: 0.44s; }
+
+.bingo-grid.bingo-win .bingo-row:nth-child(7) .bingo-cell:nth-child(1) { animation-delay: 0.24s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(7) .bingo-cell:nth-child(2) { animation-delay: 0.28s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(7) .bingo-cell:nth-child(3) { animation-delay: 0.32s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(7) .bingo-cell:nth-child(4) { animation-delay: 0.36s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(7) .bingo-cell:nth-child(5) { animation-delay: 0.40s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(7) .bingo-cell:nth-child(6) { animation-delay: 0.44s; }
+.bingo-grid.bingo-win .bingo-row:nth-child(7) .bingo-cell:nth-child(7) { animation-delay: 0.48s; }
